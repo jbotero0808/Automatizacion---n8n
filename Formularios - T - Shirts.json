@@ -1,0 +1,334 @@
+{
+  "name": "Formularios - T - Shirts",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -656,
+        -96
+      ],
+      "id": "0582a8ff-d830-4cc8-a096-bbacb59bb922",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "11930LdQhxHHwE1EOFkoCz6wM_EBGa778YqLv_tb-4KQ",
+          "mode": "list",
+          "cachedResultName": "Solicitud de encargo de camisetas (respuestas)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11930LdQhxHHwE1EOFkoCz6wM_EBGa778YqLv_tb-4KQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 846549203,
+          "mode": "list",
+          "cachedResultName": "Respuestas de formulario 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/11930LdQhxHHwE1EOFkoCz6wM_EBGa778YqLv_tb-4KQ/edit#gid=846549203"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -448,
+        -96
+      ],
+      "id": "8383ee43-4baa-45ee-8b0b-b885198f9e66",
+      "name": "Obtener Solicitudes de Camisetas",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EI42WI6RacC7io8f",
+          "name": "Google Sheets - Juan Botero"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3a65c25d-4e05-4040-9622-bcc31398716e",
+              "leftValue": "={{ $json['Dirección de correo electrónico'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -240,
+        -96
+      ],
+      "id": "cc9294d5-b7ae-4e50-acbc-16c079886987",
+      "name": "Filtrar Registros Sin Corrreo"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        -96
+      ],
+      "id": "6c746e13-416d-4373-9bc0-3003d9511154",
+      "name": "Agrupar Solicitudes"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TKAKcyecGVG3pZG8-R6dHIAv01nrxirlqrDPrujaXjI",
+          "mode": "list",
+          "cachedResultName": "T-Shirt Inventario",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TKAKcyecGVG3pZG8-R6dHIAv01nrxirlqrDPrujaXjI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TKAKcyecGVG3pZG8-R6dHIAv01nrxirlqrDPrujaXjI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        -96
+      ],
+      "id": "d73ae5c8-b191-449c-9e01-5e9b6c94f384",
+      "name": "Obtener Inventario",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EI42WI6RacC7io8f",
+          "name": "Google Sheets - Juan Botero"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -96
+      ],
+      "id": "d2754a7d-00a3-41b2-b843-09c828b6b5e2",
+      "name": "Agrupar Inventario"
+    }
+  ],
+  "pinData": {
+    "Obtener Solicitudes de Camisetas": [
+      {
+        "json": {
+          "row_number": 2,
+          "Marca temporal": "14/04/2026 21:00:11",
+          "Nombre": "Max",
+          "Talla de camiseta": "M",
+          "Otros comentarios": "Ñoño",
+          "Dirección de correo electrónico": "jbotero0808@gmail.com",
+          "Verificado": "",
+          "Fecha Verificacion": ""
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      },
+      {
+        "json": {
+          "row_number": 3,
+          "Marca temporal": "15/04/2026 21:00:11",
+          "Nombre": "Coco",
+          "Talla de camiseta": "XS",
+          "Otros comentarios": "",
+          "Dirección de correo electrónico": "",
+          "Verificado": "",
+          "Fecha Verificacion": ""
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      },
+      {
+        "json": {
+          "row_number": 4,
+          "Marca temporal": "16/04/2026 21:00:11",
+          "Nombre": "Boster",
+          "Talla de camiseta": "S",
+          "Otros comentarios": "El viejo",
+          "Dirección de correo electrónico": "jbotero@invesa.com",
+          "Verificado": "",
+          "Fecha Verificacion": ""
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ],
+    "Agrupar Solicitudes": [
+      {
+        "json": {
+          "data": [
+            {
+              "row_number": 2,
+              "Marca temporal": "14/04/2026 21:00:11",
+              "Nombre": "Max",
+              "Talla de camiseta": "M",
+              "Otros comentarios": "Ñoño",
+              "Dirección de correo electrónico": "jbotero0808@gmail.com",
+              "Verificado": "",
+              "Fecha Verificacion": ""
+            },
+            {
+              "row_number": 4,
+              "Marca temporal": "16/04/2026 21:00:11",
+              "Nombre": "Boster",
+              "Talla de camiseta": "S",
+              "Otros comentarios": "El viejo",
+              "Dirección de correo electrónico": "jbotero@invesa.com",
+              "Verificado": "",
+              "Fecha Verificacion": ""
+            }
+          ]
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          },
+          {
+            "item": 1
+          }
+        ]
+      }
+    ],
+    "Obtener Inventario": [
+      {
+        "json": {
+          "row_number": 2,
+          "Producto": "Camiseta Negra",
+          "Talla": "S",
+          "Inventario": 2
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      },
+      {
+        "json": {
+          "row_number": 3,
+          "Producto": "Camiseta Negra",
+          "Talla": "M",
+          "Inventario": 5
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      },
+      {
+        "json": {
+          "row_number": 4,
+          "Producto": "Camiseta Negra",
+          "Talla": "L",
+          "Inventario": 3
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Obtener Solicitudes de Camisetas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener Solicitudes de Camisetas": {
+      "main": [
+        [
+          {
+            "node": "Filtrar Registros Sin Corrreo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtrar Registros Sin Corrreo": {
+      "main": [
+        [
+          {
+            "node": "Agrupar Solicitudes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agrupar Solicitudes": {
+      "main": [
+        [
+          {
+            "node": "Obtener Inventario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener Inventario": {
+      "main": [
+        [
+          {
+            "node": "Agrupar Inventario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "8b4d29c0-96ec-429b-a458-8bc3a1421696",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "caf149ce62b2db3de623f1eb2c3c14382641da631d51ad75a687b2280f0b7037"
+  },
+  "id": "eY3jVulmaby0f8d6",
+  "tags": []
+}
